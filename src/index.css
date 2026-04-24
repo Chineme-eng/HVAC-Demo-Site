@@ -1,0 +1,42 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+
+  --color-primary: #3A537E; /* steel blue */
+  --color-accent: #E7ED45;  /* electric yellow-green */
+  --color-text-main: #111111;
+  --color-bg-alt: #F5F5F5;
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+}
+
+@layer base {
+  body {
+    @apply text-text-main font-sans bg-white antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display font-black uppercase tracking-tight;
+  }
+  h1 { @apply leading-[0.95]; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Geometric balance button styles */
+.btn-accent {
+  @apply bg-accent text-text-main font-black uppercase tracking-widest px-8 py-4 rounded-sm transition-all hover:brightness-110 active:scale-95 text-sm;
+}
+
+.btn-outline {
+  @apply border-2 border-white text-white font-black uppercase tracking-widest px-8 py-4 rounded-sm transition-all hover:bg-white hover:text-primary active:scale-95 text-sm;
+}
+
+.geometric-card {
+  @apply bg-white p-6 border-l-4 border-primary shadow-sm transition-transform hover:-translate-y-1;
+}
